@@ -148,6 +148,12 @@ When creating a table, centralize the columns that have choice-type values, such
    | {Parameter's name} |      {Yes/No}      | {Description} |   None  |
    ```
 
+## Line Breaks
+
+Write every paragraph and list item as one continuous line. Do not break a sentence into several lines at a fixed width, and do not move part of a sentence to the next line. Your editor and the rendered page wrap long lines automatically, and a line break in the middle of a sentence makes diffs and review comments harder to follow. This is a common artifact of AI-generated text, so check it when you review AI-generated documents.
+
+Start a new line only for a new paragraph (after a blank line), a list item, a heading, a table row, or a line of code. This rule does not apply to code blocks, where line breaks follow the conventions of the given language.
+
 ## Headings
 
 Ideally, headings fit into one line in the generated output. Be concise, but also make sure to adequately describe the main point of the document or a section. Follow these guidelines when writing headings:

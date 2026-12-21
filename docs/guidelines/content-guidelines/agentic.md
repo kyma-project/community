@@ -90,6 +90,23 @@ Kubernetes resource names (built-in and custom) are written in **plain CamelCase
 - Dates: month as a word, year as 4 digits (`August 5, 2024`) — not `08/05/2024`. Times: mark a.m./p.m.; time zone abbreviated in parentheses. ISO 8601 (`YYYY-MM-DD`) only in technical texts (log files), with hyphen separators.
 - Currency: ISO 3-letter code before the amount in English (`EUR 100`). Omit trailing `.00` when a sum has no fractional digits — **exception:** keep aligned decimals when another sum in the same sentence/paragraph has fractional digits (`USD 70.00 net or USD 74.45 gross`). Separators for 4+ digits; minus sign immediately before a negative amount.
 
+### Line breaks and paragraphs (override — O17)
+- **Write each paragraph, list item, and table row as one continuous line.** Do not hard-wrap text at a column width (for example, at 80 or 100 characters), and do not move part of a sentence to the next line. Let the editor or the renderer wrap long lines.
+- Start a new line only for a structural reason:
+  - a new paragraph (separated by a blank line)
+  - a new list item
+  - a heading
+  - a table row
+  - a code block line
+  - a blockquote panel line (see Panels)
+  - a `<summary>` toggle title (see the toggles guideline, where each part of the title starts on a new line)
+- A list item that continues over several lines keeps its continuation in the same line. If an item needs more than one paragraph, indent the next paragraph under the item instead of wrapping.
+- Do not use a trailing backslash, a trailing double space, or `<br>` to force a line break inside a paragraph, unless the line break is part of the content (for example, an address block).
+- **Do:** `The caller must generate the file changes and configure GPG signing before invoking this action.` (one line)
+- **Don't:** `The caller must generate the file changes and configure` (line break) `GPG signing before invoking this action.`
+- When you review or edit existing content, flag every hard-wrapped paragraph or list item and join its lines. This rule applies to Markdown prose only; it does not apply to code blocks, where line breaks follow the language conventions (for example, YAML or shell line continuations).
+- Rationale: a line break in the middle of a sentence carries no meaning, makes diffs and review comments harder to follow, and is a typical artifact of AI-generated text.
+
 ## Pass 2 — Language and grammar
 
 ### US English
