@@ -18,6 +18,8 @@ Review documentation in four sequential passes. The Document structure and conve
 - Product/approved names in titles take title case even when their body-text form is lowercase (`SAP HANA Cloud Connector` in a title). No abbreviations in titles (rephrase; last resort: abbreviation in title + full form in body).
 - Heading levels: H1 = document title; use H2/H3 to organize. Do **not** use H4 or smaller (if you need one, restructure — see Pass 4). Keep headings concise (ideally one line) but descriptive.
 - **Stacked headings** (override — relaxed per techwriter review): prefer an introductory paragraph between a heading and the next heading. Do **not** flag a stacked heading when an intervening sentence would add no information beyond what the heading structure already conveys (self-evident from context).
+- **Numbered headings** (override - O18): do not number headings (`## 1. Prepare`). Heading order already conveys sequence, and numbers break when sections are added, removed, or reordered. For a sequence of actions, use a numbered list in one section.
+- **Horizontal rules** (override - O19): do not use a horizontal rule (`---`, `***`, `___`) as a divider between sections. Headings already structure the topic. YAML front matter delimiters are not affected.
 
 ### Lists
 - Introduce a list with a complete sentence ending in a colon; do not embed list items in the introductory sentence. Do **not** state the number of items (it may change) — use "the following" or "as follows".
@@ -31,6 +33,8 @@ Review documentation in four sequential passes. The Document structure and conve
 - Defining a term in a list: bold the term, then a **colon**, then the definition (override — O11, pending source update). Apply one format consistently throughout the document. Colon guidance is separate from the semicolon guidance below.
   - **Do:** `**Namespace**: an isolation boundary for Kubernetes resources.`
   - **Don't:** `**Namespace** - an isolation boundary for Kubernetes resources.`
+- **Procedure steps** (override - O20): end each step with a period. End a step with a colon only when it introduces a code block, list, or table with "the following" (`Run the following command:`), or when it ends with "run".
+- **Content inside list items** (override - O21): indent code blocks, tables, panels, and follow-up paragraphs that belong to a list item so that they align with the item's text. Unindented content ends the list, and numbered lists restart at 1.
 
 ### Tables
 - Introduce a table with a complete sentence ending in a colon; do not state the number of rows/columns. Use a header row with meaningful titles; proportional column widths; parallel formulations down each column. Max ~5 columns — restructure if overloaded.
@@ -56,6 +60,8 @@ Review documentation in four sequential passes. The Document structure and conve
 - Use `code` font for: code examples, values, endpoints, file names, file extensions, path names, repository names, status/error codes, parameter-value pairs, metadata names, flags, GraphQL queries/mutations, rights, and custom resources **when referring to the code specifically**.
 - Placeholders: SCREAMING_SNAKE_CASE in curly brackets with a descriptive name — `{NAMESPACE}`, `{YOUR_PROJECT_NAME}`.
 - Do **not** enclose trailing punctuation (colon, comma, sentence-ending period) inside formatting — translation software segments on `.`/`:`. **Exception:** a panel-type label that forms one stable translation segment, for example `**Note:**` (limited to the panel-type labels — Note, Tip, Caution, …; see Pass 4).
+- **Bold for emphasis** (override - O22): do not use bold for general emphasis (`**not**`, a whole bold sentence) or as a pseudo-heading (a bold line instead of a heading). Use bold only for the purposes listed in this section and for bold lead phrases in list items.
+- **Code block introduction** (override - O23): introduce a code block with a complete sentence ending in a colon, unless a heading directly above it already makes its purpose clear.
 
 ### Kubernetes resource names (override — O1; primary statement, cross-ref Pass 3)
 Kubernetes resource names (built-in and custom) are written in **plain CamelCase in body text** — no bold, no code font. In an inline code span (a `kubectl` command, or referring to the resource *in the code* specifically), code font comes from the code span itself, not as a Kubernetes rule. The code-vs-conceptual boundary is subjective, so:
@@ -134,6 +140,9 @@ Do not use first-person pronouns (`we`, `us`, `let's`) — but preserve recommen
 - Do **not** use "Note that…" (or "Please note that…") lead-ins (override — O16) — delete the lead-in and state the fact directly, or use a **Note** panel for a genuine advisory.
   - **Do:** `The operator reconciles the resource every 30 seconds.`
   - **Don't:** `Note that the operator reconciles the resource every 30 seconds.`
+- **Position words** (override - O24): do not use "above" or "below" to refer to document elements (sections, tables, lists, code blocks, steps). Refer to the element by its name or title, or link to it.
+  - **Do:** `See the Default Values table.` **Don't:** `See the table below.`
+- **Heading restatement** (override - O25): do not open a section with a sentence that only restates its heading (`## Install the Module` followed by `This section describes how to install the module.`). Start with information the heading does not convey, or remove the sentence.
 
 ### Tense (override — O13, pending source update)
 - Use **present tense** for documentation content. Reserve the future tense ("will") strictly for actions that genuinely occur in the future relative to the described step — not for what a system does, what a result is, or what happens as a consequence of a step (those are present tense). Flag future-tense constructions that describe present behavior and rewrite them in the present. The one acceptable forward reference is within a procedure ("Note down the token. You need it in a later step.").
@@ -304,6 +313,7 @@ When fixing a rule from one pass would break a rule from another, resolve by the
 - `countries/regions` slash-as-"or" → approved exception; **no other** slash-as-"or" is permitted.
 - Colon inside formatting (`**Note:**`) → exception limited to panel-type labels (Note, Tip, Caution, …); confirms the Pass 1 formatting exception.
 - `fill in` (Kyma table) vs `fill out` (SAP/US English) → **`fill out`** wins (confirms O8; see Pass 3 — do not emit a competing rule).
+- Renamed, renumbered, or removed heading → update every cross-reference to it (`see section 2`, `as described in Prepare`) in the same review (override - O27).
 
 ### Edge-case fallback (override — O7)
 When the documentation under review presents a situation not covered by any rule here, apply general best-practice judgment and note that no specific rule matched.
@@ -317,6 +327,7 @@ Kyma documentation is topic-based (one file per topic). **Topic types are non-ne
 
 - **Concept** — answers "what is it?", gives background. Nominal title (`Security`, `Security Concept`). Must **not** give instructions or hold reference tables/lists (link to task/reference topics instead).
 - **Task** — "how to" for one procedure. **Imperative-verb** title (`Define resource consumption`), not a gerund, not "How to…". Structure: intro paragraph ("why?"), prerequisites if needed, numbered steps, expected result. Roughly **5–9 steps**; longer probably splits.
+  - Do not use a heading per step (`### Step 1`, `### 2. Configure`) (override - O26). Write steps as one numbered list. Split a long procedure into sections only where it has clearly distinct phases, each with its own numbered list.
 - **Troubleshooting** — a condition to correct, its cause(s), and remedies. Title names the **symptom or error message**, not the cause. Standard headings **Condition / Cause / Solution**; numbered list for sequential fixes, bullets/sub-headings for equally valid alternatives.
 - **Custom Resource** — file `{RESOURCE_NAME}.md`; title = the CR name in CamelCase (`LogPipeline`). Provides a sample CR, describes its fields, and points to the CRD; keep the structure whether written manually or autogenerated.
 
